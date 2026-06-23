@@ -1,0 +1,32 @@
+{
+  "name": "@agent-dev/model-provider",
+  "version": "1.0.0",
+  "description": "共享模型配置包 - 提供多 Provider 支持和模型工厂函数",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.3.0",
+    "@langchain/openai": "^0.4.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": ["llm", "model", "provider", "langchain"],
+  "license": "MIT"
+}

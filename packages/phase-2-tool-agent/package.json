@@ -1,0 +1,20 @@
+{
+  "name": "@agent-dev/phase-2-tool-agent",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "set NODE_OPTIONS=--no-deprecation && tsx src/index.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@agent-dev/model-provider": "workspace:*",
+    "@langchain/core": "^0.3.0",
+    "@langchain/openai": "^0.4.0",
+    "langchain": "^0.3.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.4.0"
+  }
+}

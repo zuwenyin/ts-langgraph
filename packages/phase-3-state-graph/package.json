@@ -1,0 +1,19 @@
+{
+  "name": "@agent-dev/phase-3-state-graph",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "set NODE_OPTIONS=--no-deprecation && tsx src/index.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@agent-dev/model-provider": "workspace:*",
+    "@langchain/core": "^1.2.1",
+    "@langchain/langgraph": "^1.0.0",
+    "@langchain/openai": "^0.4.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.4.0"
+  }
+}

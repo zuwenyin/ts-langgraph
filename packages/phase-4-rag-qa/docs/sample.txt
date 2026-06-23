@@ -1,0 +1,117 @@
+# LangChain.js 入门指南
+
+## 什么是 LangChain.js
+
+LangChain.js 是一个用于构建基于大语言模型（LLM）应用的开源框架。它提供了模块化的组件，帮助开发者快速构建 LLM 驱动的应用程序。
+
+## 核心概念
+
+### 1. ChatModel（对话模型）
+
+ChatModel 是与大语言模型交互的核心接口。它支持多种消息类型：
+
+- **SystemMessage**: 系统提示，定义 AI 的角色和行为
+- **HumanMessage**: 用户输入的消息
+- **AIMessage**: AI 生成的回复
+- **ToolMessage**: 工具调用的返回结果
+
+### 2. Tool Calling（工具调用）
+
+Tool Calling 允许 LLM 调用外部函数或工具来完成特定任务。例如：
+
+- 计算器：执行数学运算
+- 搜索引擎：查询实时信息
+- 数据库：查询或修改数据
+
+### 3. RAG（检索增强生成）
+
+RAG 是一种结合检索和生成的技术：
+
+1. **文档分割**: 将长文档分割成小片段
+2. **向量化**: 使用 Embedding 模型将文本转换为向量
+3. **存储**: 将向量存储在向量数据库中
+4. **检索**: 根据用户问题检索相关文档片段
+5. **生成**: 基于检索结果生成回答
+
+## 快速开始
+
+### 安装
+
+```bash
+npm install langchain @langchain/core @langchain/openai
+```
+
+### 基本使用
+
+```typescript
+import { ChatOpenAI } from "@langchain/openai";
+import { HumanMessage } from "@langchain/core/messages";
+
+const model = new ChatOpenAI({
+  model: "gpt-4o-mini",
+  temperature: 0.7,
+});
+
+const response = await model.invoke([
+  new HumanMessage("你好，请介绍一下自己"),
+]);
+
+console.log(response.content);
+```
+
+## 最佳实践
+
+1. **使用 TypeScript**: 类型系统能帮助你捕获错误
+2. **模块化设计**: 将功能拆分为独立的模块
+3. **错误处理**: 始终处理 API 调用可能产生的错误
+4. **流式响应**: 对于长回复，使用流式输出提升用户体验
+5. **成本控制**: 选择合适的模型，控制 token 使用量
+
+## 常见问题
+
+### Q: 如何选择合适的模型？
+
+A: 根据任务复杂度和成本预算选择：
+- 简单任务：gpt-4o-mini（成本低）
+- 复杂任务：gpt-4o（效果好）
+- 代码生成：claude-3-5-sonnet（代码能力强）
+
+### Q: 如何处理 API 限流？
+
+A: 
+1. 实现指数退避重试
+2. 使用队列管理请求
+3. 缓存常见查询结果
+
+### Q: RAG 检索效果不好怎么办？
+
+A: 
+1. 调整文档分割参数（chunkSize、chunkOverlap）
+2. 尝试不同的 Embedding 模型
+3. 增加 topK 值
+4. 优化文档质量
+
+## 进阶主题
+
+### StateGraph（状态图）
+
+LangGraph 是 LangChain 的扩展，用于构建有状态的 Agent 工作流。它支持：
+
+- 条件分支
+- 循环执行
+- 状态管理
+- 错误恢复
+
+### Multi-Agent（多 Agent 协作）
+
+多个 Agent 可以分工协作完成复杂任务：
+
+- 产品经理 Agent：分析需求
+- 开发者 Agent：编写代码
+- 审查者 Agent：代码审查
+
+## 参考资源
+
+- [LangChain.js 官方文档](https://js.langchain.com/)
+- [LangGraph.js 文档](https://langchain-ai.github.io/langgraphjs/)
+- [OpenAI API 文档](https://platform.openai.com/docs)
